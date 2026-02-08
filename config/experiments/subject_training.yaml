@@ -1,0 +1,30 @@
+# Example: Training a subject embedding
+# Use this as a starting point for learning a specific person, object, or character
+
+embedding:
+  name: "my-subject"
+  num_vectors_per_token: 2
+  init_text: "person"           # Use a semantically close word
+
+dataset:
+  data_root: "./data/subject_images"
+  template_file: "templates/subject.txt"
+  width: 512
+  height: 512
+  shuffle_tags: false
+  tag_drop_out: 0.0
+
+training:
+  steps: 5000
+  batch_size: 1
+  gradient_step: 1
+  learn_rate: "0.005:100, 0.001:1000, 0.0001"
+
+checkpointing:
+  save_embedding_every: 500
+
+preview:
+  create_image_every: 500
+  preview_prompt: "a photo of my-subject in a park"
+  preview_steps: 20
+  preview_cfg_scale: 7.0

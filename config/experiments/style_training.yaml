@@ -1,0 +1,30 @@
+# Example: Training a style embedding
+# Use this as a starting point for learning an artistic style
+
+embedding:
+  name: "my-art-style"
+  num_vectors_per_token: 4      # Styles benefit from more vectors
+  init_text: "art"
+
+dataset:
+  data_root: "./data/style_images"
+  template_file: "templates/style.txt"
+  width: 512
+  height: 512
+  shuffle_tags: true
+  tag_drop_out: 0.1
+
+training:
+  steps: 10000
+  batch_size: 1
+  gradient_step: 4
+  learn_rate: "0.005:200, 0.001:2000, 0.0005:5000, 0.0001"
+
+checkpointing:
+  save_embedding_every: 1000
+
+preview:
+  create_image_every: 1000
+  preview_prompt: "a beautiful landscape painting, art by my-art-style"
+  preview_steps: 20
+  preview_cfg_scale: 7.0
